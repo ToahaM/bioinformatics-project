@@ -15,3 +15,6 @@ results/
 # Ignore Jupyter Notebook checkpoints and Python cache
 .ipynb_checkpoints/
 __pycache__/
+
+# Ignore local VS Code editor settings
+.vscode/
