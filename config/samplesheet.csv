@@ -1,0 +1,11 @@
+sample_id,sra_accession,condition,geo_series,tissue
+Control_1,SRR6308641,Control,GSE107156,Right_Ventricle
+Control_2,SRR6308642,Control,GSE107156,Right_Ventricle
+Control_3,SRR6308643,Control,GSE107156,Right_Ventricle
+Control_4,SRR6308644,Control,GSE107156,Right_Ventricle
+Control_5,SRR6308645,Control,GSE107156,Right_Ventricle
+ARVC_1,SRR6329009,ARVC,GSE107475,Right_Ventricle
+ARVC_2,SRR6329010,ARVC,GSE107475,Right_Ventricle
+ARVC_3,SRR6329011,ARVC,GSE107475,Right_Ventricle
+ARVC_4,SRR6329012,ARVC,GSE107475,Right_Ventricle
+ARVC_5,SRR6329014,ARVC,GSE107475,Right_Ventricle
