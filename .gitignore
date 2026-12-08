@@ -1,0 +1,17 @@
+﻿# Ignore large data and output directories
+data/
+results/
+
+# Ignore common large bioinformatics file formats
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.sam
+*.vcf
+*.vcf.gz
+
+# Ignore Jupyter Notebook checkpoints and Python cache
+.ipynb_checkpoints/
+__pycache__/
