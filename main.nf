@@ -24,7 +24,7 @@ process FETCH_SRA_SUBSAMPLE {
 
     script:
     """
-    fastq-dump -X ${params.subsample_n} --split-files --gzip ${sra_id}
+    fastq-dump -X ${params.subsample_n} --split-files --gzip${sra_id}
     """
 }
 
@@ -37,7 +37,7 @@ process SALMON_QUANT {
     path index_dir
 
     output:
-    tuple val(sample_id), val(condition), val(geo_series), path("${sample_id}"), emit: quant_dir
+    path "${sample_id}", emit: quant_dir
 
     script:
     """
@@ -48,19 +48,60 @@ process SALMON_QUANT {
     """
 }
 
+process AGGREGATE_AND_INTEGRATE {
+    input:
+    val ready_flag
+
+    output:
+    val true, emit: done
+
+    script:
+    """
+    cd "${projectDir}"
+    python scripts/aggregate_and_integrate.py
+    """
+}
+
+process DESEQ2_AND_FGSEA {
+    input:
+    val ready_flag
+
+    output:
+    val true, emit: done
+
+    script:
+    """
+    cd "${projectDir}"
+    Rscript scripts/deseq2_and_fgsea.R
+    """
+}
+
+process PLOT_FIGURES {
+    input:
+    val ready_flag
+
+    output:
+    val true, emit: done
+
+    script:
+    """
+    cd "${projectDir}"
+    python scripts/plot_results.py
+    """
+}
+
 workflow {
-    // 1. Read samplesheet.csv, skip header, and create a tuple channel per sample
     samples_ch = Channel
         .fromPath(params.samplesheet)
         .splitCsv(header: true)
         .map { row -> tuple(row.sample_id, row.sra_accession, row.condition, row.geo_series, row.tissue) }
 
-    // 2. Build (or load cached) human transcriptome index
     BUILD_SALMON_INDEX()
-
-    // 3. Stream 500k paired reads per SRA accession
     FETCH_SRA_SUBSAMPLE(samples_ch)
-
-    // 4. Quantify transcript isoforms with Salmon
     SALMON_QUANT(FETCH_SRA_SUBSAMPLE.out.reads, BUILD_SALMON_INDEX.out.index)
+
+    quant_done = SALMON_QUANT.out.quant_dir.collect()
+    AGGREGATE_AND_INTEGRATE(quant_done)
+    DESEQ2_AND_FGSEA(AGGREGATE_AND_INTEGRATE.out.done)
+    PLOT_FIGURES(DESEQ2_AND_FGSEA.out.done)
 }
