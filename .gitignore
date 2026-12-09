@@ -18,3 +18,11 @@ __pycache__/
 
 # Ignore local VS Code editor settings
 .vscode/
+
+# Nextflow temporary execution & cache files
+work/
+.nextflow*
+
+# Large raw sequences and reference indexes
+data/raw/
+*.fa.gz
